@@ -1,0 +1,196 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// The connection URL lives in prisma.config.ts
+datasource db {
+  provider = "postgresql"
+  schemas  = ["public", "media"]
+}
+
+enum NoteKind {
+  challenge
+  improvement
+
+  @@schema("public")
+}
+
+enum AssetType {
+  image
+  video
+  document
+
+  @@schema("media")
+}
+
+model Asset {
+  id       Int       @id @default(autoincrement())
+  publicId String    @unique @map("public_id")
+  type     AssetType
+  width    Int?
+  height   Int?
+  alt      String
+
+  profilePhotos  Profile[]  @relation("ProfilePhoto")
+  profileResumes Profile[]  @relation("ProfileResume")
+  projectCovers  Project[]
+  blogCovers     BlogPost[]
+
+  @@map("asset")
+  @@schema("media")
+}
+
+model Profile {
+  id       Int     @id @default(autoincrement())
+  name     String
+  title    String
+  bio      String
+  email    String
+  phone    String
+  whatsapp String?
+  videoUrl String? @map("video_url")
+  photoId  Int?    @map("photo_id")
+  resumeId Int?    @map("resume_id")
+
+  photo  Asset? @relation("ProfilePhoto", fields: [photoId], references: [id], onDelete: Restrict)
+  resume Asset? @relation("ProfileResume", fields: [resumeId], references: [id], onDelete: Restrict)
+
+  @@map("profile")
+  @@schema("public")
+}
+
+model SocialLink {
+  id       Int    @id @default(autoincrement())
+  platform String @unique
+  url      String
+  position Int    @default(0)
+
+  @@map("social_link")
+  @@schema("public")
+}
+
+model SkillCategory {
+  id           Int          @id @default(autoincrement())
+  name         String       @unique
+  position     Int          @default(0)
+  technologies Technology[]
+
+  @@map("skill_category")
+  @@schema("public")
+}
+
+model Technology {
+  id         Int                 @id @default(autoincrement())
+  name       String              @unique
+  categoryId Int                 @map("category_id")
+  category   SkillCategory       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  projects   ProjectTechnology[]
+
+  @@index([categoryId])
+  @@map("technology")
+  @@schema("public")
+}
+
+model Project {
+  id          Int                 @id @default(autoincrement())
+  slug        String              @unique
+  title       String
+  summary     String
+  description String
+  liveUrl     String?             @map("live_url")
+  repoUrl     String?             @map("repo_url")
+  coverId     Int?                @map("cover_id")
+  position    Int                 @default(0)
+  cover       Asset?              @relation(fields: [coverId], references: [id], onDelete: Restrict)
+  technologies ProjectTechnology[]
+  notes       ProjectNote[]
+
+  @@map("project")
+  @@schema("public")
+}
+
+model ProjectTechnology {
+  projectId    Int        @map("project_id")
+  technologyId Int        @map("technology_id")
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  technology   Technology @relation(fields: [technologyId], references: [id], onDelete: Restrict)
+
+  @@id([projectId, technologyId])
+  @@index([technologyId])
+  @@map("project_technology")
+  @@schema("public")
+}
+
+model ProjectNote {
+  id        Int      @id @default(autoincrement())
+  projectId Int      @map("project_id")
+  kind      NoteKind
+  body      String
+  position  Int      @default(0)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("project_note")
+  @@schema("public")
+}
+
+model Experience {
+  id        Int               @id @default(autoincrement())
+  company   String
+  role      String
+  startDate DateTime          @map("start_date") @db.Date
+  endDate   DateTime?         @map("end_date") @db.Date
+  points    ExperiencePoint[]
+
+  @@map("experience")
+  @@schema("public")
+}
+
+model ExperiencePoint {
+  id           Int        @id @default(autoincrement())
+  experienceId Int        @map("experience_id")
+  body         String
+  position     Int        @default(0)
+  experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+
+  @@index([experienceId])
+  @@map("experience_point")
+  @@schema("public")
+}
+
+model Education {
+  id        Int      @id @default(autoincrement())
+  institute String
+  degree    String
+  startYear Int      @map("start_year")
+  endYear   Int?     @map("end_year")
+  cgpa      Decimal? @db.Decimal(3, 2)
+
+  @@map("education")
+  @@schema("public")
+}
+
+model BlogPost {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique
+  title       String
+  body        String
+  publishedAt DateTime? @map("published_at")
+  coverId     Int?      @map("cover_id")
+  cover       Asset?    @relation(fields: [coverId], references: [id], onDelete: Restrict)
+
+  @@map("blog_post")
+  @@schema("public")
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contact_message")
+  @@schema("public")
+}

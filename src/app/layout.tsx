@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import "@fontsource-variable/unbounded";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "./globals.css";
+import { Navbar } from "@/components/site/Navbar";
+
+export const metadata: Metadata = {
+  title: "Abdul Ahad | Software Engineer",
+  description:
+    "Portfolio of Abdul Ahad, a full-stack software engineer building Next.js, Node and PostgreSQL products.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className="antialiased">
+      <body className="min-h-screen flex flex-col">
+        <Navbar />
+        {children}
+      </body>
+    </html>
+  );
+}
