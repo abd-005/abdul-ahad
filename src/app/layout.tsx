@@ -7,6 +7,7 @@ import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
+import { ScrollProgress } from "@/components/site/ScrollProgress";
 
 export const metadata: Metadata = {
   title: "Abdul Ahad | Software Engineer",
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="antialiased">
       <body className="min-h-screen flex flex-col">
+        <ScrollProgress />
         <Navbar />
         {children}
         <Footer />

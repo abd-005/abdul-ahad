@@ -2,15 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/content/data";
 import { Reveal } from "./Reveal";
-
-export function SectionHeading({ index, title, kicker }: { index: string; title: string; kicker?: string }) {
-  return (
-    <div className="mb-10 flex flex-col gap-2 border-b border-ink pb-4 sm:mb-14">
-      <span className="font-mono text-[13px] tracking-wide text-signal-ink">{index} / {kicker ?? title.toUpperCase()}</span>
-      <h2 className="font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-6xl">{title}</h2>
-    </div>
-  );
-}
+import { RollText } from "./RollText";
+export { SectionHeading } from "./SectionHeading";
 
 export function Section({ id, children }: { id: string; children: React.ReactNode }) {
   return (
@@ -48,16 +41,18 @@ export function ProjectMedia({ project, index }: { project: Project; index: numb
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article className="group flex flex-col border-t border-ink pt-4">
+    <article data-item className="group flex flex-col border-t border-ink pt-4">
       <div className="mb-4 flex items-baseline gap-4">
         <span className="font-mono text-[13px] text-signal-ink">{String(index + 1).padStart(2, "0")}</span>
         <span className="text-sm text-muted">{project.year}</span>
       </div>
       <div className="aspect-[8/5] overflow-hidden rounded-lg border border-line">
-        <ProjectMedia project={project} index={index} />
+        <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none">
+          <ProjectMedia project={project} index={index} />
+        </div>
       </div>
-      <h3 className="mt-5 overflow-hidden font-serif text-4xl leading-none sm:text-5xl">
-        <span className="block transition-transform duration-500 ease-out group-hover:-translate-y-[0.08em] motion-reduce:transition-none">{project.title}</span>
+      <h3 className="mt-5 font-serif text-4xl sm:text-5xl">
+        <RollText className="leading-[1.15]">{project.title}</RollText>
       </h3>
       <p className="mt-3 text-[15px] leading-relaxed text-muted">{project.summary}</p>
       <ul className="mt-4 flex flex-wrap gap-2" aria-label="Main technologies">

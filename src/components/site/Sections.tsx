@@ -10,7 +10,7 @@ export function About() {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-5 text-[17px] leading-relaxed">
           <p className="font-serif text-3xl italic leading-tight sm:text-4xl">{about.intro}</p>
-          {about.journey.map((p) => (<p key={p} className="text-muted">{p}</p>))}
+          {about.journey.map((p) => (<p key={p} data-item className="text-muted">{p}</p>))}
         </div>
         <div className="flex flex-col gap-8">
           <div>
@@ -35,7 +35,7 @@ export function Skills() {
       <SectionHeading index="02" title="Skills" />
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {skillGroups.map((g) => (
-          <div key={g.name} className="rounded-xl border border-ink p-5">
+          <div key={g.name} data-item className="rounded-xl border border-ink p-5">
             <h3 className="mb-5 font-display text-lg font-extrabold">{g.name}</h3>
             <ul className="flex flex-col gap-4">
               {g.skills.map((s) => (
@@ -45,7 +45,7 @@ export function Skills() {
                     <span className="font-mono text-[12px] text-muted">{s.level}/5</span>
                   </div>
                   <div className="h-2 rounded-full bg-line" role="img" aria-label={`${s.name}: ${s.level} out of 5`}>
-                    <div className="h-2 rounded-full bg-signal" style={{ width: `${s.level * 20}%` }} />
+                    <div data-bar className="h-2 rounded-full bg-signal" style={{ width: `${s.level * 20}%` }} />
                   </div>
                 </li>
               ))}
@@ -64,10 +64,10 @@ export function Experience() {
       <div className="grid gap-12 lg:grid-cols-2">
         <div>
           <h3 className="mb-6 font-serif text-4xl">Experience</h3>
-          <ol className="flex flex-col gap-8 border-l-2 border-ink pl-6">
+          <div className="relative"><span data-line aria-hidden="true" className="absolute bottom-0 left-0 top-0 w-0.5 bg-ink" /><ol className="flex flex-col gap-8 pl-6">
             {experience.map((e) => (
-              <li key={e.org} className="relative">
-                <span className="absolute -left-[33px] top-1.5 h-3 w-3 rounded-full bg-signal ring-2 ring-ink" aria-hidden="true" />
+              <li key={e.org} data-item className="relative">
+                <span className="absolute -left-[30px] top-1.5 h-3 w-3 rounded-full bg-signal ring-2 ring-ink" aria-hidden="true" />
                 <p className="font-mono text-[13px] text-signal-ink">{e.period}</p>
                 <h4 className="text-xl font-bold">{e.role}, {e.org}</h4>
                 <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-muted">
@@ -76,6 +76,7 @@ export function Experience() {
               </li>
             ))}
           </ol>
+          </div>
         </div>
         <div id="education" className="scroll-mt-20">
           <h3 className="mb-6 font-serif text-4xl">Education</h3>
@@ -121,7 +122,7 @@ export function Blog() {
       <SectionHeading index="05" title="Stories" kicker="BLOG" />
       <div className="grid gap-8 md:grid-cols-2">
         {stories.map((s) => (
-          <article key={s.slug} className="flex flex-col border-t border-ink pt-4">
+          <article key={s.slug} data-item className="flex flex-col border-t border-ink pt-4">
             <p className="font-mono text-[13px] text-signal-ink">{s.date}</p>
             <h3 className="mt-2 font-serif text-4xl leading-tight">{s.title}</h3>
             <p className="mt-3 text-muted">{s.excerpt}</p>
@@ -146,7 +147,7 @@ export function Contact() {
       <SectionHeading index="08" title="Let us talk" kicker="CONTACT" />
       <div className="grid gap-5 md:grid-cols-3">
         {items.map((i) => (
-          <a key={i.label} href={i.href} target={i.label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className="group flex min-h-32 flex-col justify-between rounded-xl border border-ink p-6 hover:bg-ink hover:text-paper">
+          <a key={i.label} data-item href={i.href} target={i.label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className="group flex min-h-32 flex-col justify-between rounded-xl border border-ink p-6 hover:bg-ink hover:text-paper">
             <span className="font-mono text-[13px] text-signal-ink group-hover:text-signal">{i.label.toUpperCase()}</span>
             <span className="break-all text-xl font-medium">{i.value}</span>
           </a>

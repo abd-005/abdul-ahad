@@ -49,7 +49,7 @@ export function XRay() {
             Every portfolio shows the result. This one also shows how it works.
           </p>
           <p className="text-muted">
-            The project list on this site comes from a normalized PostgreSQL database (1NF, 2NF and 3NF). Flip the switch to see the tables and the query behind it.
+            The project data is modeled as a normalized PostgreSQL schema (1NF, 2NF and 3NF), kept in this repository. Flip the switch to see the tables and the query that shapes the project list.
           </p>
           <button
             type="button"

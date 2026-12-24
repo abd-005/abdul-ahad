@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { site } from "@/content/site";
+import { RollText } from "./RollText";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -20,8 +21,8 @@ export function Navbar() {
         <ul className="hidden items-center gap-7 text-sm font-medium lg:flex">
           {site.nav.map((item) => (
             <li key={item.label}>
-              <Link href={item.href} className="hover:text-signal-ink">
-                {item.label}
+              <Link href={item.href} className="group">
+                <RollText>{item.label}</RollText>
               </Link>
             </li>
           ))}

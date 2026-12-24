@@ -23,6 +23,26 @@ export function Hero() {
 
         gsap.from(".stack-lead", { drawSVG: "0%", duration: 0.9, delay: 0.6, stagger: 0.12, ease: "power2.out" });
 
+        const cleanups = gsap.utils.toArray<HTMLElement>(".magnetic").map((el) => {
+          const xTo = gsap.quickTo(el, "x", { duration: 0.4, ease: "power3" });
+          const yTo = gsap.quickTo(el, "y", { duration: 0.4, ease: "power3" });
+          const move = (e: MouseEvent) => {
+            const r = el.getBoundingClientRect();
+            xTo((e.clientX - r.left - r.width / 2) * 0.3);
+            yTo((e.clientY - r.top - r.height / 2) * 0.3);
+          };
+          const leave = () => {
+            xTo(0);
+            yTo(0);
+          };
+          el.addEventListener("mousemove", move);
+          el.addEventListener("mouseleave", leave);
+          return () => {
+            el.removeEventListener("mousemove", move);
+            el.removeEventListener("mouseleave", leave);
+          };
+        });
+
         // Scroll "opens" the database stack: upper layers lift away from the bottom one.
         gsap.utils.toArray<SVGGElement>(".stack-layer").forEach((layer, i) => {
           gsap.to(layer, {
@@ -31,6 +51,8 @@ export function Hero() {
             scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
           });
         });
+
+        return () => cleanups.forEach((c) => c());
       });
     },
     { scope: root },
@@ -66,7 +88,7 @@ export function Hero() {
               href={site.cv}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-bold"
+              className="magnetic inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-bold"
             >
               View / download resume
             </a>
