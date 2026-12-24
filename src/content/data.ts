@@ -2,7 +2,7 @@ export type Project = {
   slug: string;
   title: string;
   category: string;
-  year: string;
+  year?: string;
   summary: string;
   description: string;
   stack: string[];
@@ -23,40 +23,59 @@ export const projects: Project[] = [
     description:
       "TailorFlow is a full-stack platform where buyers place garment orders, managers track production and admins control the whole system. It has role-based REST APIs behind Firebase authentication, order management with server-side pagination, search and sorting, Stripe Checkout plus Cash on Delivery, and a Docker and GitHub Actions setup.",
     stack: ["React", "Node.js", "Express.js", "MongoDB", "Firebase", "Stripe", "Docker", "GitHub Actions"],
+    image: "/projects/tailorflow.jpg",
     liveUrl: "https://tailorflow-f0731.web.app",
     repoUrl: "https://github.com/abd-005/Garments-Order-Production-Tracker-System-Frontend",
     challenges: [
+      "Managing complex order states and keeping every user looking at the latest status.",
       "Three roles (Buyer, Manager, Admin) needed different screens and different API permissions. I verified the Firebase token on every request on the server and checked the role before any handler ran, so hiding a button in the UI was never the only protection.",
       "Orders can grow into thousands of rows. Loading everything was slow, so I moved pagination, search and sorting to the server and kept the client table thin.",
       "Supporting both Stripe Checkout and Cash on Delivery meant two payment paths for one order lifecycle. I modelled the order status separately from the payment status so both paths end in the same state machine.",
     ],
     improvements: [
+      "Add AI-driven analytics for production forecasting and integrate with ERP systems.",
       "Add automated API and end-to-end tests so every release is checked against the role rules.",
       "Send email or SMS notifications when an order changes stage.",
-      "Add production analytics for managers: throughput per stage, late orders, revenue per week.",
     ],
   },
   {
-    slug: "nexa-exchange",
-    title: "Nexa Exchange",
-    category: "Dashboards & Data",
-    year: "2026",
-    summary: "A crypto exchange dashboard with live markets, spot trading, wallets and an admin area. Test money only.",
+    slug: "book-library",
+    title: "Book Library",
+    category: "Web Apps",
+    summary: "A digital library where users browse, borrow and manage books online.",
     description:
-      "Nexa Exchange combines live market data, candlestick charts, spot trading, instant swap, wallets, staking, price alerts, PnL analytics, KYC and an admin area. Every money movement goes through a SECURITY DEFINER database function protected by Row Level Security, on an append-only ledger.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "TanStack Query", "Zustand", "Lightweight Charts", "Playwright"],
-    liveUrl: "https://crypto-exchange-dashboard-rust.vercel.app",
-    repoUrl: "https://github.com/abd-005/crypto-exchange-dashboard",
+      "Book Library (The Book Heaven) is a digital library platform where users can browse books by category, borrow them and manage their own collection online. It is built with React, React Router and Tailwind CSS on the front end, with MongoDB behind it.",
+    stack: ["React", "React Router", "Tailwind CSS", "MongoDB"],
+    image: "/projects/booklibrary.jpg",
+    liveUrl: "https://the-book-heaven-abd-007.netlify.app/",
+    repoUrl: "https://github.com/abd-005/Book-Library-Client",
     challenges: [
-      "Keeping balances trustworthy: wallets and orders can change only through SECURITY DEFINER functions with a locked search_path, the ledger is append-only (enforced by a trigger), and RLS tests prove users cannot touch each other's rows.",
-      "Client retries could apply the same money action twice. I fixed it with idempotency keys: a unique row per user, function and key, plus a transaction-level advisory lock, so a duplicate request returns the first result.",
-      "Market data providers fail or throttle. The server tries Binance first, falls back to CoinGecko, caches a 5 second snapshot and exposes the provider in a response header.",
-      "Supabase security advisor warnings led me to revoke anon access on the money functions and pin search_path, so grants are the first line of defence and the functions are the second.",
+      "Implementing secure authentication so that only signed-in users can borrow and manage books.",
+      "Handling dynamic book categories without hard-coding them in the interface.",
     ],
     improvements: [
-      "Rate limits live in memory per edge instance, so they are best-effort. Move them to a shared store such as Redis.",
-      "Currency conversion uses illustrative static rates. Replace them with a live FX feed.",
-      "Add a Lighthouse audit to CI so performance and accessibility scores are tracked on every change.",
+      "Introduce personalized recommendations based on what a reader has borrowed.",
+      "Add collaborative reading lists that friends can share and edit together.",
+    ],
+  },
+  {
+    slug: "toy-topia",
+    title: "Toy Topia",
+    category: "Web Apps",
+    summary: "An e-commerce site for toys with product listings, authentication and order management.",
+    description:
+      "Toy Topia is an e-commerce platform for toys. It has product listings, user authentication with Firebase, and order management, built with React and Tailwind CSS on the front end and Express.js on the server.",
+    stack: ["React", "Tailwind CSS", "Firebase", "Express.js"],
+    image: "/projects/toytopia.jpg",
+    liveUrl: "https://toy-topia-abd007.netlify.app/",
+    repoUrl: "https://github.com/abd-005/Toy-Topia",
+    challenges: [
+      "Optimizing performance for a large product catalog so lists stay fast.",
+      "Keeping the checkout flow smooth from cart to confirmed order.",
+    ],
+    improvements: [
+      "Add AR-based toy previews so shoppers can see a toy in their room.",
+      "Add advanced search and filters by age, price and category.",
     ],
   },
   {

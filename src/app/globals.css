@@ -4,15 +4,35 @@
   --ink: #0e1116;
   --paper: #f2efe8;
   --signal: #ff5a1f;
+  --signal-ink: #c23c00; /* orange darkened to pass AA on paper */
+  --muted: #4a4f57;
+  --line: #cfcbc0;
+  --layer: #f8f6f1;
+  --layer-dim: #e4e0d6;
+}
+
+/* Dark is the default theme (set on <html data-theme>); the toggle swaps these tokens. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f2efe8;
+  --paper: #0e1116;
+  --signal-ink: #ff8a5c;
+  --muted: #a7adb7;
+  --line: #2a313b;
+  --layer: #171d26;
+  --layer-dim: #1b222b;
 }
 
 @theme inline {
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-signal: var(--signal);
-  --color-signal-ink: #c23c00; /* signal orange darkened to pass AA on paper */
-  --color-muted: #4a4f57;
-  --color-line: #cfcbc0;
+  --color-on-signal: #0e1116;
+  --color-signal-ink: var(--signal-ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-layer: var(--layer);
+  --color-layer-dim: var(--layer-dim);
   --font-display: "Unbounded Variable", sans-serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
@@ -51,6 +71,12 @@ body::before {
 
 body::before {
   animation: grain 1s steps(1) infinite;
+}
+
+:root[data-theme="dark"] body::before {
+  mix-blend-mode: screen;
+  filter: invert(1);
+  opacity: 0.1;
 }
 
 @media (prefers-reduced-motion: reduce) {

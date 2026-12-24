@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <main className="flex-1 px-5 py-12 sm:px-8 lg:px-14">
       <Link href="/projects" className="inline-flex min-h-11 items-center font-mono text-[13px] underline-offset-4 hover:underline">&larr; All projects</Link>
-      <p className="mt-6 font-mono text-[13px] text-signal-ink">{p.category.toUpperCase()} · {p.year}</p>
+      <p className="mt-6 font-mono text-[13px] text-signal-ink">{p.category.toUpperCase()}{p.year ? ` · ${p.year}` : ""}</p>
       <h1 className="mt-2 font-display text-5xl font-extrabold tracking-[-0.04em] sm:text-7xl">{p.title}</h1>
 
       <div className="mt-8 aspect-[8/5] max-h-[70vh] w-full overflow-hidden rounded-xl border border-ink">
@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: Props) {
             </ul>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-bold">Live project &#8599;</a>
+            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-bold text-on-signal">Live project &#8599;</a>
             <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-ink px-6 font-medium">GitHub (client) &#8599;</a>
           </div>
         </aside>

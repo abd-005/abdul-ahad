@@ -126,7 +126,7 @@ export function Blog() {
             <p className="font-mono text-[13px] text-signal-ink">{s.date}</p>
             <h3 className="mt-2 font-serif text-4xl leading-tight">{s.title}</h3>
             <p className="mt-3 text-muted">{s.excerpt}</p>
-            <Link href={`/blog/${s.slug}`} className="mt-5 inline-flex min-h-12 w-fit items-center rounded-full bg-ink px-6 font-medium text-paper hover:bg-signal hover:text-ink">
+            <Link href={`/blog/${s.slug}`} className="mt-5 inline-flex min-h-12 w-fit items-center rounded-full bg-ink px-6 font-medium text-paper hover:bg-signal hover:text-on-signal">
               Read the story<span className="sr-only">: {s.title}</span> &rarr;
             </Link>
           </article>

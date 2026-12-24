@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { RollText } from "./RollText";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -27,6 +28,9 @@ export function Navbar() {
             </li>
           ))}
           <li>
+            <ThemeToggle />
+          </li>
+          <li>
             <a
               href={site.cv}
               target="_blank"
@@ -38,9 +42,11 @@ export function Navbar() {
           </li>
         </ul>
 
+        <div className="flex items-center gap-1 lg:hidden">
+          <ThemeToggle />
         <button
           type="button"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -50,6 +56,7 @@ export function Navbar() {
             {open ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
+        </div>
       </nav>
 
       {open && (
@@ -70,7 +77,7 @@ export function Navbar() {
               href={site.cv}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-bold text-ink"
+              className="inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-bold text-on-signal"
             >
               View resume
             </a>

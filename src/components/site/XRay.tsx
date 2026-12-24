@@ -26,7 +26,7 @@ const boxes = [
 ];
 
 export function XRay() {
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState(true);
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -76,7 +76,7 @@ export function XRay() {
           ) : (
             <div className="flex flex-col gap-5">
               <svg viewBox="0 0 600 260" className="h-auto w-full" role="img" aria-label="Entity diagram: projects link to technologies through project_technology; projects reference media.assets; technologies belong to skill_categories.">
-                <g fill="none" stroke="#C23C00" strokeWidth="2">
+                <g fill="none" className="stroke-signal-ink" strokeWidth="2">
                   <path className="xray-line" d="M170 50 H220" />
                   <path className="xray-line" d="M390 50 H440" />
                   <path className="xray-line" d="M90 110 V170" />
@@ -84,15 +84,15 @@ export function XRay() {
                 </g>
                 {boxes.map((b) => (
                   <g key={b.name}>
-                    <rect x={b.x} y={b.y} width={b.w} height={20 + b.cols.length * 18 + 14} rx="6" fill="#F8F6F1" stroke="#0E1116" />
-                    <text x={b.x + 10} y={b.y + 18} fontFamily="var(--font-mono)" fontSize="12" fontWeight="700" fill="#0E1116">{b.name}</text>
+                    <rect x={b.x} y={b.y} width={b.w} height={20 + b.cols.length * 18 + 14} rx="6" className="fill-layer stroke-ink" />
+                    <text x={b.x + 10} y={b.y + 18} fontFamily="var(--font-mono)" fontSize="12" fontWeight="700" className="fill-ink">{b.name}</text>
                     {b.cols.map((c, i) => (
-                      <text key={c} x={b.x + 10} y={b.y + 38 + i * 18} fontFamily="var(--font-mono)" fontSize="11" fill="#4A4F57">{c}</text>
+                      <text key={c} x={b.x + 10} y={b.y + 38 + i * 18} fontFamily="var(--font-mono)" fontSize="11" className="fill-muted">{c}</text>
                     ))}
                   </g>
                 ))}
               </svg>
-              <pre className="overflow-x-auto rounded-lg bg-ink p-4 font-mono text-[12px] leading-relaxed text-paper"><code>{sql}</code></pre>
+              <pre className="overflow-x-auto rounded-lg border border-line bg-[#0E1116] p-4 font-mono text-[12px] leading-relaxed text-[#F2EFE8]"><code>{sql}</code></pre>
             </div>
           )}
         </div>

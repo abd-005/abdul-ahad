@@ -44,7 +44,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     <article data-item className="group flex flex-col border-t border-ink pt-4">
       <div className="mb-4 flex items-baseline gap-4">
         <span className="font-mono text-[13px] text-signal-ink">{String(index + 1).padStart(2, "0")}</span>
-        <span className="text-sm text-muted">{project.year}</span>
+        {project.year && <span className="text-sm text-muted">{project.year}</span>}
       </div>
       <div className="aspect-[8/5] overflow-hidden rounded-lg border border-line">
         <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none">
@@ -62,7 +62,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       </ul>
       <Link
         href={`/projects/${project.slug}`}
-        className="mt-6 inline-flex min-h-12 w-fit items-center rounded-full bg-ink px-6 font-medium text-paper hover:bg-signal hover:text-ink"
+        className="mt-6 inline-flex min-h-12 w-fit items-center rounded-full bg-ink px-6 font-medium text-paper hover:bg-signal hover:text-on-signal"
       >
         View details<span className="sr-only">: {project.title}</span> &rarr;
       </Link>

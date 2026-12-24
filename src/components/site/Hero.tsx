@@ -88,7 +88,7 @@ export function Hero() {
               href={site.cv}
               target="_blank"
               rel="noopener noreferrer"
-              className="magnetic inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-bold"
+              className="magnetic inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-bold text-on-signal"
             >
               View / download resume
             </a>

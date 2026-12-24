@@ -35,7 +35,7 @@ export function Marquee() {
   return (
     <div
       ref={root}
-      className="overflow-hidden bg-signal py-5 font-display text-lg font-medium text-ink sm:text-[22px]"
+      className="overflow-hidden bg-signal py-5 font-display text-lg font-medium text-on-signal sm:text-[22px]"
       aria-hidden="true"
     >
       <div ref={track} className="flex w-max whitespace-nowrap">
