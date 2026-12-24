@@ -9,6 +9,8 @@ export const site = {
   socials: [
     { label: "GitHub", href: "https://github.com/abd-005" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ab0ahad" },
+    { label: "X", href: "https://x.com/ab0ahad" },
+    { label: "Facebook", href: "https://www.facebook.com/ab0ahad/" },
   ],
   nav: [
     { label: "About", href: "/#about" },

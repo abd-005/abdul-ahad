@@ -11,10 +11,10 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-14"
+        className="flex h-16 w-full items-center justify-between px-5 sm:px-8 lg:px-14"
       >
         <Link href="/" className="font-display text-sm font-extrabold tracking-tight">
-          AHAD.DEV
+          ABDUL AHAD
         </Link>
 
         <ul className="hidden items-center gap-7 text-sm font-medium lg:flex">

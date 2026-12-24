@@ -20,7 +20,7 @@ export function DbStack() {
             strokeDasharray={l.dashed ? "5 4" : undefined}
           />
           <circle cx="190" cy={l.y} r="4" fill="#0E1116" />
-          <line x1="330" y1={l.y} x2="372" y2={l.y} stroke="#0E1116" />
+          <line className="stack-lead" x1="330" y1={l.y} x2="372" y2={l.y} stroke="#0E1116" />
           <text x="380" y={l.y + 4} fontFamily="var(--font-mono)" fontSize="12" fill="#0E1116">
             {l.label}
           </text>

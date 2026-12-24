@@ -42,7 +42,7 @@ const projects = [
     summary: "Crypto exchange and digital asset dashboard, test money only.",
     description:
       "A crypto dashboard with live market data, candlestick charts, spot trading, instant swap, wallets, staking, price alerts, PnL analytics, KYC and an admin area. Every money movement is a SECURITY DEFINER database function protected by Row Level Security, on an append-only ledger.",
-    liveUrl: null,
+    liveUrl: "https://crypto-exchange-dashboard-rust.vercel.app",
     repoUrl: "https://github.com/abd-005/crypto-exchange-dashboard",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "TanStack Query", "Zustand", "Lightweight Charts", "Framer Motion", "Playwright"],
     notes: [
