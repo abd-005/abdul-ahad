@@ -1,14 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/content/data";
-import { Reveal } from "./Reveal";
+import { Reveal, type RevealVariant } from "./Reveal";
 import { RollText } from "./RollText";
 export { SectionHeading } from "./SectionHeading";
 
-export function Section({ id, children }: { id: string; children: React.ReactNode }) {
+export function Section({ id, children, variant }: { id: string; children: React.ReactNode; variant?: RevealVariant }) {
   return (
     <section id={id} className="scroll-mt-16 w-full px-5 py-16 sm:px-8 sm:py-24 lg:px-14">
-      <Reveal>{children}</Reveal>
+      <Reveal variant={variant}>{children}</Reveal>
     </section>
   );
 }
@@ -48,7 +48,9 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       </div>
       <div className="aspect-[8/5] overflow-hidden rounded-lg border border-line">
         <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none">
-          <ProjectMedia project={project} index={index} />
+          <div data-parallax className="h-full w-full">
+            <ProjectMedia project={project} index={index} />
+          </div>
         </div>
       </div>
       <h3 className="mt-5 font-serif text-4xl sm:text-5xl">

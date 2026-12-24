@@ -5,11 +5,11 @@ import { ProjectCard, Section, SectionHeading } from "./ui";
 
 export function About() {
   return (
-    <Section id="about">
-      <SectionHeading index="01" title="About me" />
+    <Section id="about" variant="lines">
+      <SectionHeading index="01" title="About me" variant="words" />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-5 text-[17px] leading-relaxed">
-          <p className="font-serif text-3xl italic leading-tight sm:text-4xl">{about.intro}</p>
+          <p data-split className="font-serif text-3xl italic leading-tight sm:text-4xl">{about.intro}</p>
           {about.journey.map((p) => (<p key={p} data-item className="text-muted">{p}</p>))}
         </div>
         <div className="flex flex-col gap-8">
@@ -31,8 +31,8 @@ export function About() {
 
 export function Skills() {
   return (
-    <Section id="skills">
-      <SectionHeading index="02" title="Skills" />
+    <Section id="skills" variant="pop">
+      <SectionHeading index="02" title="Skills" variant="chars" />
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {skillGroups.map((g) => (
           <div key={g.name} data-item className="rounded-xl border border-ink p-5">
@@ -59,8 +59,8 @@ export function Skills() {
 
 export function Experience() {
   return (
-    <Section id="experience">
-      <SectionHeading index="03" title="Experience & education" kicker="EXPERIENCE" />
+    <Section id="experience" variant="timeline">
+      <SectionHeading index="03" title="Experience & education" kicker="EXPERIENCE" variant="slide" />
       <div className="grid gap-12 lg:grid-cols-2">
         <div>
           <h3 className="mb-6 font-serif text-4xl">Experience</h3>
@@ -104,8 +104,8 @@ export function Experience() {
 
 export function ProjectsPreview() {
   return (
-    <Section id="projects">
-      <SectionHeading index="04" title="Selected projects" kicker="PROJECTS" />
+    <Section id="projects" variant="clip">
+      <SectionHeading index="04" title="Selected projects" kicker="PROJECTS" variant="rise" />
       <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((p, i) => (<ProjectCard key={p.slug} project={p} index={i} />))}
       </div>
@@ -118,8 +118,8 @@ export function ProjectsPreview() {
 
 export function Blog() {
   return (
-    <Section id="blog">
-      <SectionHeading index="05" title="Stories" kicker="BLOG" />
+    <Section id="blog" variant="tilt">
+      <SectionHeading index="05" title="Stories" kicker="BLOG" variant="words" />
       <div className="grid gap-8 md:grid-cols-2">
         {stories.map((s) => (
           <article key={s.slug} data-item className="flex flex-col border-t border-ink pt-4">
@@ -143,13 +143,13 @@ export function Contact() {
     { label: "WhatsApp", value: site.phone, href: site.whatsapp },
   ];
   return (
-    <Section id="contact">
-      <SectionHeading index="08" title="Let us talk" kicker="CONTACT" />
+    <Section id="contact" variant="scramble">
+      <SectionHeading index="08" title="Let us talk" kicker="CONTACT" variant="scramble" />
       <div className="grid gap-5 md:grid-cols-3">
         {items.map((i) => (
           <a key={i.label} data-item href={i.href} target={i.label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className="group flex min-h-32 flex-col justify-between rounded-xl border border-ink p-6 hover:bg-ink hover:text-paper">
             <span className="font-mono text-[13px] text-signal-ink group-hover:text-signal">{i.label.toUpperCase()}</span>
-            <span className="break-all text-xl font-medium">{i.value}</span>
+            <span data-scramble className="break-all text-xl font-medium">{i.value}</span>
           </a>
         ))}
       </div>

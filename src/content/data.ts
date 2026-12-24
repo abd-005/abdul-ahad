@@ -82,6 +82,7 @@ export const projects: Project[] = [
     slug: "hoopclub",
     title: "HoopClub",
     category: "Frontend Craft",
+    image: "/projects/hoopclub.jpg",
     year: "2026",
     summary: "A responsive multi-page basketball academy website built from Figma designs.",
     description:
