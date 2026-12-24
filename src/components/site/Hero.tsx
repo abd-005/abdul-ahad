@@ -91,7 +91,7 @@ export function Hero() {
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <DbStack />
           <div className="absolute bottom-0 left-0 aspect-[4/5] w-24 overflow-hidden rounded-2xl border-2 border-ink bg-paper sm:w-32">
-            <Image src="/images/ahad.jpg" alt="Portrait of Abdul Ahad" fill sizes="128px" priority className="object-cover" />
+            <Image src="/images/abdul-ahad-portrait.jpg" alt="Portrait of Abdul Ahad" fill sizes="128px" priority className="object-cover" />
           </div>
         </div>
       </div>
