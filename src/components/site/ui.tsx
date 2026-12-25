@@ -71,3 +71,34 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     </article>
   );
 }
+
+/** Large showcase card for the homepage "Featured work" section. The whole card is one link. */
+export function FeaturedCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      data-item
+      className="group flex flex-col gap-5 md:even:mt-24"
+      aria-label={`${project.title}: view case study`}
+    >
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
+        <div data-parallax className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none">
+          <ProjectMedia project={project} index={index} />
+        </div>
+        <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1 font-mono text-[12px] text-ink backdrop-blur">
+          {String(index + 1).padStart(2, "0")} / {project.category}
+        </span>
+        <span aria-hidden="true" className="absolute bottom-4 right-4 flex size-14 items-center justify-center rounded-full bg-signal text-xl text-on-signal opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:translate-y-2 sm:group-hover:translate-y-0">
+          &nearr;
+        </span>
+      </div>
+      <div className="flex items-start justify-between gap-6">
+        <h3 className="font-serif text-4xl leading-[1.1] sm:text-5xl">
+          <RollText className="leading-[1.15]">{project.title}</RollText>
+        </h3>
+        {project.year && <span className="pt-2 font-mono text-[13px] text-muted">{project.year}</span>}
+      </div>
+      <p className="-mt-2 max-w-xl text-[15px] leading-relaxed text-muted">{project.summary}</p>
+    </Link>
+  );
+}

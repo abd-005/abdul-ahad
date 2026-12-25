@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { about, education, experience, projects, skillGroups, stories } from "@/content/data";
 import { site } from "@/content/site";
-import { ProjectCard, Section, SectionHeading } from "./ui";
+import { FeaturedCard, Section, SectionHeading } from "./ui";
 
 export function About() {
   return (
@@ -105,13 +105,15 @@ export function Experience() {
 export function ProjectsPreview() {
   return (
     <Section id="projects" variant="clip">
-      <SectionHeading index="04" title="Selected projects" kicker="PROJECTS" />
-      <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
-        {projects.map((p, i) => (<ProjectCard key={p.slug} project={p} index={i} />))}
+      <SectionHeading index="04" title="Featured work" kicker="PROJECTS" />
+      <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
+        {projects.map((p, i) => (<FeaturedCard key={p.slug} project={p} index={i} />))}
       </div>
-      <Link href="/projects" className="mt-12 inline-flex min-h-12 items-center rounded-full border-[1.5px] border-ink px-6 font-medium hover:bg-ink hover:text-paper">
-        All projects by category &rarr;
-      </Link>
+      <div className="mt-16 flex justify-center">
+        <Link href="/projects" className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-ink px-8 text-lg font-medium text-paper hover:bg-signal hover:text-on-signal">
+          View all projects <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">&rarr;</span>
+        </Link>
+      </div>
     </Section>
   );
 }

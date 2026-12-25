@@ -43,7 +43,7 @@ export function XRay() {
   return (
     <Section id="xray">
       <SectionHeading index="06" title="X-Ray" kicker="UNDER THE HOOD" />
-      <div ref={root} className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+      <div ref={root} className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="flex flex-col gap-5">
           <p className="font-serif text-3xl italic leading-tight sm:text-4xl">
             Every portfolio shows the result. This one also shows how it works.
