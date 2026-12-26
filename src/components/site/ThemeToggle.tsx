@@ -1,8 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-
-type Theme = "dark" | "light";
+import { requestThemeSwitch, type Theme } from "@/lib/theme";
 
 function subscribe(cb: () => void) {
   window.addEventListener("themechange", cb);
@@ -15,13 +14,10 @@ export function ThemeToggle() {
   // Server and first client render assume dark (the default); the inline script in layout applies a saved choice before paint.
   const theme = useSyncExternalStore(subscribe, read, () => "dark" as Theme);
 
-  function toggle() {
+  function toggle(e: React.MouseEvent<HTMLButtonElement>) {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {}
-    window.dispatchEvent(new Event("themechange"));
+    const r = e.currentTarget.getBoundingClientRect();
+    requestThemeSwitch(next, r.left + r.width / 2, r.top + r.height / 2);
   }
 
   return (

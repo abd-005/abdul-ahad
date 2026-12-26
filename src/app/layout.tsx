@@ -7,6 +7,7 @@ import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
+import { PageReveal } from "@/components/site/PageReveal";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-screen flex flex-col">
+        <PageReveal />
         <ScrollProgress />
         <Navbar />
         {children}

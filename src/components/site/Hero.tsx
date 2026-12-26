@@ -18,10 +18,10 @@ export function Hero() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".h-char", { yPercent: 110, duration: 1, ease: "expo.out", stagger: 0.07 });
-        gsap.from(".h-fade", { opacity: 0, y: 24, duration: 0.8, delay: 0.45, stagger: 0.1, ease: "power3.out" });
+        gsap.from(".h-char", { yPercent: 110, delay: 0.9, duration: 1, ease: "expo.out", stagger: 0.07 });
+        gsap.from(".h-fade", { opacity: 0, y: 24, duration: 0.8, delay: 1.35, stagger: 0.1, ease: "power3.out" });
 
-        gsap.from(".stack-lead", { drawSVG: "0%", duration: 0.9, delay: 0.6, stagger: 0.12, ease: "power2.out" });
+        gsap.from(".stack-lead", { drawSVG: "0%", duration: 0.9, delay: 1.5, stagger: 0.12, ease: "power2.out" });
 
         const cleanups = gsap.utils.toArray<HTMLElement>(".magnetic").map((el) => {
           const xTo = gsap.quickTo(el, "x", { duration: 0.4, ease: "power3" });

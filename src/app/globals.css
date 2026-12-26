@@ -92,3 +92,9 @@ body::before {
   outline: 2px solid var(--signal);
   outline-offset: 3px;
 }
+
+/* Featured work: reduced-motion users get the plain card grid instead of the pinned scroller. */
+@media (prefers-reduced-motion: reduce) {
+  .fw-pinned { display: none !important; }
+  .fw-grid { display: grid !important; }
+}

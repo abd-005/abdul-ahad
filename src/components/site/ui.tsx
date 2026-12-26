@@ -89,7 +89,7 @@ export function FeaturedCard({ project, index }: { project: Project; index: numb
           {String(index + 1).padStart(2, "0")} / {project.category}
         </span>
         <span aria-hidden="true" className="absolute bottom-4 right-4 flex size-14 items-center justify-center rounded-full bg-signal text-xl text-on-signal opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:translate-y-2 sm:group-hover:translate-y-0">
-          &nearr;
+          ↗
         </span>
       </div>
       <div className="flex items-start justify-between gap-6">

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { about, education, experience, projects, skillGroups, stories } from "@/content/data";
 import { site } from "@/content/site";
-import { FeaturedCard, Section, SectionHeading } from "./ui";
+import { FeaturedWork } from "./FeaturedWork";
+import { Section, SectionHeading } from "./ui";
 
 export function About() {
   return (
@@ -106,9 +107,7 @@ export function ProjectsPreview() {
   return (
     <Section id="projects" variant="clip">
       <SectionHeading index="04" title="Featured work" kicker="PROJECTS" />
-      <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
-        {projects.map((p, i) => (<FeaturedCard key={p.slug} project={p} index={i} />))}
-      </div>
+      <FeaturedWork projects={projects} />
       <div className="mt-16 flex justify-center">
         <Link href="/projects" className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-ink px-8 text-lg font-medium text-paper hover:bg-signal hover:text-on-signal">
           View all projects <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">&rarr;</span>
