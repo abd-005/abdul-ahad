@@ -28,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-screen flex flex-col">
         <PageReveal />
+        <div className="ambient" aria-hidden="true"><i /><i /></div>
         <ScrollProgress />
         <Navbar />
         {children}

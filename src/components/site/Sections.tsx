@@ -36,7 +36,7 @@ export function Skills() {
       <SectionHeading index="02" title="Skills" />
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {skillGroups.map((g) => (
-          <div key={g.name} data-item className="rounded-xl border border-ink p-5">
+          <div key={g.name} data-item className="glass p-5">
             <h3 className="mb-5 font-display text-lg font-extrabold">{g.name}</h3>
             <ul className="flex flex-col gap-4">
               {g.skills.map((s) => (
@@ -81,7 +81,7 @@ export function Experience() {
         </div>
         <div id="education" className="scroll-mt-20">
           <h3 className="mb-6 font-serif text-4xl">Education</h3>
-          <div className="rounded-xl border border-ink p-6">
+          <div className="glass p-6">
             <p className="font-mono text-[13px] text-signal-ink">{education.period}</p>
             <h4 className="mt-1 text-xl font-bold">{education.degree}</h4>
             <p className="text-muted">{education.school}</p>
@@ -123,7 +123,7 @@ export function Blog() {
       <SectionHeading index="05" title="Stories" kicker="BLOG" />
       <div className="grid gap-8 md:grid-cols-2">
         {stories.map((s) => (
-          <article key={s.slug} data-item className="flex flex-col border-t border-ink pt-4">
+          <article key={s.slug} data-item className="glass flex flex-col p-6">
             <p className="font-mono text-[13px] text-signal-ink">{s.date}</p>
             <h3 className="mt-2 font-serif text-4xl leading-tight">{s.title}</h3>
             <p className="mt-3 text-muted">{s.excerpt}</p>
@@ -148,8 +148,8 @@ export function Contact() {
       <SectionHeading index="08" title="Let us talk" kicker="CONTACT" />
       <div className="grid gap-5 md:grid-cols-3">
         {items.map((i) => (
-          <a key={i.label} data-item href={i.href} target={i.label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className="group flex min-h-32 flex-col justify-between rounded-xl border border-ink p-6 hover:bg-ink hover:text-paper">
-            <span className="font-mono text-[13px] text-signal-ink group-hover:text-signal">{i.label.toUpperCase()}</span>
+          <a key={i.label} data-item href={i.href} target={i.label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className="glass group flex min-h-32 flex-col justify-between p-6">
+            <span className="font-mono text-[13px] text-signal-ink">{i.label.toUpperCase()}</span>
             <span data-scramble className="break-all text-xl font-medium">{i.value}</span>
           </a>
         ))}

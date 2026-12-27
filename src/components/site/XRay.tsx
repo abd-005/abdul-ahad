@@ -62,7 +62,7 @@ export function XRay() {
           </button>
         </div>
 
-        <div className="min-h-80 rounded-xl border border-ink bg-paper p-5">
+        <div className="min-h-80 glass p-5">
           {!on ? (
             <ul className="flex flex-col">
               {projects.map((p, i) => (
@@ -92,7 +92,7 @@ export function XRay() {
                   </g>
                 ))}
               </svg>
-              <pre className="overflow-x-auto rounded-lg border border-line bg-[#0E1116] p-4 font-mono text-[12px] leading-relaxed text-[#F2EFE8]"><code>{sql}</code></pre>
+              <pre className="overflow-x-auto rounded-lg bg-[#0E1116] p-4 font-mono text-[12px] leading-relaxed text-[#F2EFE8]"><code>{sql}</code></pre>
             </div>
           )}
         </div>

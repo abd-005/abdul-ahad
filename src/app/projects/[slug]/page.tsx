@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
       <p className="mt-6 font-mono text-[13px] text-signal-ink">{p.category.toUpperCase()}{p.year ? ` · ${p.year}` : ""}</p>
       <h1 className="mt-2 font-display text-5xl font-extrabold tracking-[-0.04em] sm:text-7xl">{p.title}</h1>
 
-      <div className="mt-8 aspect-[8/5] max-h-[70vh] w-full overflow-hidden rounded-xl border border-ink">
+      <div className="mt-8 aspect-[8/5] max-h-[70vh] w-full overflow-hidden rounded-xl">
         <ProjectMedia project={p} index={index} />
       </div>
 

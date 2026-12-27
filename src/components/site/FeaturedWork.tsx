@@ -86,10 +86,10 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
     <>
       <div
         ref={panel}
-        className="fw-pinned relative hidden h-[calc(100svh-104px)] min-h-[520px] overflow-hidden rounded-3xl bg-[#0e1116] text-[#f2efe8] lg:block"
+        className="fw-pinned relative hidden h-[calc(100svh-104px)] min-h-[520px] overflow-hidden glass !rounded-3xl text-ink lg:block"
       >
         <span className="absolute left-8 top-7 z-10 font-mono text-[13px] tracking-wide text-[#ff7a45]">FEATURED WORK</span>
-        <span data-fw-count className="absolute bottom-7 left-8 z-10 font-mono text-[13px] text-[#f2efe8]/60">
+        <span data-fw-count className="absolute bottom-7 left-8 z-10 font-mono text-[13px] text-muted">
           01 / {String(projects.length).padStart(2, "0")}
         </span>
         <div className="grid h-full grid-cols-2">
@@ -112,15 +112,15 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
                     href={`/projects/${p.slug}`}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className="group relative block aspect-[4/3] max-h-[74%] w-full overflow-hidden rounded-xl border border-white/10"
+                    className="group relative block aspect-[4/3] max-h-[74%] w-full overflow-hidden rounded-xl"
                   >
                     <ProjectMedia project={p} index={i} />
-                    <span className="absolute left-4 top-4 rounded-full bg-[#f2efe8]/90 px-3 py-1 font-mono text-[12px] text-[#0e1116]">
+                    <span className="absolute left-4 top-4 rounded-full bg-paper/70 px-3 py-1 font-mono text-[12px] text-ink backdrop-blur">
                       {String(i + 1).padStart(2, "0")} / {p.category}
                     </span>
                   </Link>
                   <div className="flex items-start justify-between gap-6">
-                    <p className="max-w-md text-[15px] leading-relaxed text-[#f2efe8]/70">{p.summary}</p>
+                    <p className="max-w-md text-[15px] leading-relaxed text-muted">{p.summary}</p>
                     <Link href={`/projects/${p.slug}`} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#ff5a1f] px-5 font-medium text-[#0e1116]">
                       View ↗
                     </Link>

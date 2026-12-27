@@ -41,12 +41,12 @@ export function ProjectMedia({ project, index }: { project: Project; index: numb
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article data-item className="group flex flex-col border-t border-ink pt-4">
+    <article data-item className="glass group flex flex-col p-4">
       <div className="mb-4 flex items-baseline gap-4">
         <span className="font-mono text-[13px] text-signal-ink">{String(index + 1).padStart(2, "0")}</span>
         {project.year && <span className="text-sm text-muted">{project.year}</span>}
       </div>
-      <div className="aspect-[8/5] overflow-hidden rounded-lg border border-line">
+      <div className="aspect-[8/5] overflow-hidden rounded-lg">
         <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none">
           <ProjectMedia project={project} index={index} />
         </div>
@@ -79,7 +79,7 @@ export function FeaturedCard({ project, index }: { project: Project; index: numb
       className="group flex flex-col gap-5 md:even:mt-24"
       aria-label={`${project.title}: view case study`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
         <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none">
           <ProjectMedia project={project} index={index} />
         </div>

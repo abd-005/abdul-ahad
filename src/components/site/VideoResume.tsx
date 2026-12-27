@@ -12,7 +12,7 @@ export function VideoResume() {
     <Section id="video">
       <SectionHeading index="07" title="Video resume" />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <div className="aspect-video overflow-hidden rounded-xl border border-ink bg-ink">
+        <div className="aspect-video overflow-hidden rounded-xl bg-ink">
           {video.youtubeId ? (
             <iframe
               className="h-full w-full"
