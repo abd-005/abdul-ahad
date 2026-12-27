@@ -81,7 +81,7 @@ export function Experience() {
         </div>
         <div id="education" className="scroll-mt-20">
           <h3 className="mb-6 font-serif text-4xl">Education</h3>
-          <div className="glass p-6">
+          <div className="glass glass--soft p-6">
             <p className="font-mono text-[13px] text-signal-ink">{education.period}</p>
             <h4 className="mt-1 text-xl font-bold">{education.degree}</h4>
             <p className="text-muted">{education.school}</p>
@@ -123,7 +123,7 @@ export function Blog() {
       <SectionHeading index="05" title="Stories" kicker="BLOG" />
       <div className="grid gap-8 md:grid-cols-2">
         {stories.map((s) => (
-          <article key={s.slug} data-item className="glass flex flex-col p-6">
+          <article key={s.slug} data-item className="glass glass--soft flex flex-col p-7">
             <p className="font-mono text-[13px] text-signal-ink">{s.date}</p>
             <h3 className="mt-2 font-serif text-4xl leading-tight">{s.title}</h3>
             <p className="mt-3 text-muted">{s.excerpt}</p>
@@ -148,7 +148,7 @@ export function Contact() {
       <SectionHeading index="08" title="Let us talk" kicker="CONTACT" />
       <div className="grid gap-5 md:grid-cols-3">
         {items.map((i) => (
-          <a key={i.label} data-item href={i.href} target={i.label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className="glass group flex min-h-32 flex-col justify-between p-6">
+          <a key={i.label} data-item href={i.href} target={i.label === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer" className="glass glass--signal group flex min-h-32 flex-col justify-between p-6">
             <span className="font-mono text-[13px] text-signal-ink">{i.label.toUpperCase()}</span>
             <span data-scramble className="break-all text-xl font-medium">{i.value}</span>
           </a>

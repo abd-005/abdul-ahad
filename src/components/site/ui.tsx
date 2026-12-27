@@ -41,7 +41,7 @@ export function ProjectMedia({ project, index }: { project: Project; index: numb
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article data-item className="glass group flex flex-col p-4">
+    <article data-item className="glass glass--frost group flex flex-col p-4">
       <div className="mb-4 flex items-baseline gap-4">
         <span className="font-mono text-[13px] text-signal-ink">{String(index + 1).padStart(2, "0")}</span>
         {project.year && <span className="text-sm text-muted">{project.year}</span>}

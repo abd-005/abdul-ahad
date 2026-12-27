@@ -112,28 +112,52 @@ body::before {
 }
 
 /* ---------- Glass cards ----------
-   Frosted, borderless and grainy: a blur of what is behind (the ambient blobs below), a soft sheen,
-   fine noise on the surface and a barely-there orange glow. The light sweep is opt-in (.glass-shimmer). */
+   Frosted, borderless and grainy. Hover lifts the card (no extra glow) and lets it take on a tint:
+   by default the page background at 20%; variants pick their own tint, radius and blur.
+   Variants: (base) · --soft airy, round · --frost lighter, wide blur · --signal orange-tinted · --deep dense, dark. --static: no lift. */
 .glass {
+  --glass-radius: 1rem;
+  --glass-blur: 22px;
+  --glass-tint: transparent;
+  --glass-rest: 0%;
+  --glass-hover-tint: var(--paper);
+  --glass-hover: 20%;
+  --grain-opacity: 0.4;
+  --lift: -6px;
   position: relative;
+  top: 0;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 1rem;
+  border-radius: var(--glass-radius);
   background:
     radial-gradient(120% 90% at 12% 0%, var(--glass-sheen), transparent 58%),
     linear-gradient(135deg, var(--glass-hi), var(--glass-lo));
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
   box-shadow:
     0 18px 40px -22px var(--glass-shadow),
-    0 0 36px -16px color-mix(in srgb, var(--signal) 38%, transparent);
-  transition: box-shadow 0.6s ease;
+    0 0 36px -16px color-mix(in srgb, var(--signal) 38%, transparent),
+    inset 0 0 0 999px color-mix(in srgb, var(--glass-tint) var(--glass-rest), transparent);
+  transition:
+    top 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .glass:hover {
   box-shadow:
-    0 22px 48px -22px var(--glass-shadow),
-    0 0 46px -12px color-mix(in srgb, var(--signal) 55%, transparent);
+    0 30px 50px -26px var(--glass-shadow),
+    0 0 36px -16px color-mix(in srgb, var(--signal) 38%, transparent),
+    inset 0 0 0 999px color-mix(in srgb, var(--glass-hover-tint) var(--glass-hover), transparent);
 }
+/* The lift uses "top" (the card is position: relative) because GSAP writes inline transform/translate on cards it animates in. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glass:hover { top: var(--lift); }
+  .glass--static:hover { top: 0; }
+}
+.glass--soft { --glass-radius: 1.75rem; --glass-blur: 14px; --grain-opacity: 0.22; --glass-hover: 16%; --glass-hi: color-mix(in srgb, var(--glass-hi) 70%, transparent); }
+.glass--frost { --glass-radius: 1.5rem; --glass-blur: 30px; --grain-opacity: 0.3; --glass-hover: 14%; --glass-sheen: color-mix(in srgb, var(--glass-sheen) 220%, transparent); }
+.glass--signal { --glass-tint: var(--signal); --glass-rest: 9%; --glass-hover-tint: var(--signal); --glass-hover: 24%; --glass-radius: 1.25rem; }
+.glass--deep { --glass-tint: var(--paper); --glass-rest: 22%; --glass-hover: 30%; --glass-blur: 34px; --grain-opacity: 0.5; --glass-radius: 0.75rem; }
+
 /* Grain: an SVG noise used as a mask, so one colour variable works in both themes. */
 .glass::before {
   content: "";
@@ -142,7 +166,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background: var(--grain-color);
-  opacity: 0.4;
+  opacity: var(--grain-opacity);
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   -webkit-mask-size: 200px;

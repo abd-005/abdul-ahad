@@ -86,7 +86,7 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
     <>
       <div
         ref={panel}
-        className="fw-pinned relative hidden h-[calc(100svh-104px)] min-h-[520px] overflow-hidden glass !rounded-3xl text-ink lg:block"
+        className="fw-pinned relative hidden h-[calc(100svh-104px)] min-h-[520px] overflow-hidden glass glass--frost glass--static text-ink lg:block"
       >
         <span className="absolute left-8 top-7 z-10 font-mono text-[13px] tracking-wide text-[#ff7a45]">FEATURED WORK</span>
         <span data-fw-count className="absolute bottom-7 left-8 z-10 font-mono text-[13px] text-muted">

@@ -62,7 +62,7 @@ export function XRay() {
           </button>
         </div>
 
-        <div className="min-h-80 glass glass-shimmer p-5">
+        <div className="min-h-80 glass glass--deep glass-shimmer p-5">
           {!on ? (
             <ul className="flex flex-col">
               {projects.map((p, i) => (
