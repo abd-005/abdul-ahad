@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { about, education, experience, projects, skillGroups, stories } from "@/content/data";
+import { about, education, experience, projects, stories } from "@/content/data";
 import { site } from "@/content/site";
 import { FeaturedWork } from "./FeaturedWork";
+import { SkillsOrbit } from "./SkillsOrbit";
 import { Section, SectionHeading } from "./ui";
 
 export function About() {
@@ -34,26 +35,7 @@ export function Skills() {
   return (
     <Section id="skills">
       <SectionHeading index="02" title="Skills" />
-      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {skillGroups.map((g) => (
-          <div key={g.name} data-item className="glass p-5">
-            <h3 className="mb-5 font-display text-lg font-extrabold">{g.name}</h3>
-            <ul className="flex flex-col gap-4">
-              {g.skills.map((s) => (
-                <li key={s.name}>
-                  <div className="mb-1 flex justify-between text-sm">
-                    <span>{s.name}</span>
-                    <span className="font-mono text-[12px] text-muted">{s.level}/5</span>
-                  </div>
-                  <div className="h-2 rounded-full bg-line" role="img" aria-label={`${s.name}: ${s.level} out of 5`}>
-                    <div data-bar className="h-2 rounded-full bg-signal" style={{ width: `${s.level * 20}%` }} />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <SkillsOrbit />
     </Section>
   );
 }
