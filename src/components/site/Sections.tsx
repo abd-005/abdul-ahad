@@ -6,12 +6,12 @@ import { Section, SectionHeading } from "./ui";
 
 export function About() {
   return (
-    <Section id="about" variant="lines">
+    <Section id="about">
       <SectionHeading index="01" title="About me" />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-5 text-[17px] leading-relaxed">
-          <p data-split className="font-serif text-3xl italic leading-tight sm:text-4xl">{about.intro}</p>
-          {about.journey.map((p) => (<p key={p} data-item className="text-muted">{p}</p>))}
+          <p className="font-serif text-3xl italic leading-tight sm:text-4xl">{about.intro}</p>
+          {about.journey.map((p) => (<p key={p} className="text-muted">{p}</p>))}
         </div>
         <div className="flex flex-col gap-8">
           <div>
@@ -32,7 +32,7 @@ export function About() {
 
 export function Skills() {
   return (
-    <Section id="skills" variant="pop">
+    <Section id="skills">
       <SectionHeading index="02" title="Skills" />
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {skillGroups.map((g) => (
@@ -67,7 +67,7 @@ export function Experience() {
           <h3 className="mb-6 font-serif text-4xl">Experience</h3>
           <div className="relative"><span data-line aria-hidden="true" className="absolute bottom-0 left-0 top-0 w-0.5 bg-ink" /><ol className="flex flex-col gap-8 pl-6">
             {experience.map((e) => (
-              <li key={e.org} data-item className="relative">
+              <li key={e.org} className="relative">
                 <span className="absolute -left-[30px] top-1.5 h-3 w-3 rounded-full bg-signal ring-2 ring-ink" aria-hidden="true" />
                 <p className="font-mono text-[13px] text-signal-ink">{e.period}</p>
                 <h4 className="text-xl font-bold">{e.role}, {e.org}</h4>
@@ -105,7 +105,7 @@ export function Experience() {
 
 export function ProjectsPreview() {
   return (
-    <Section id="projects" variant="clip">
+    <Section id="projects">
       <SectionHeading index="04" title="Featured work" kicker="PROJECTS" />
       <FeaturedWork projects={projects} />
       <div className="mt-16 flex justify-center">
@@ -119,7 +119,7 @@ export function ProjectsPreview() {
 
 export function Blog() {
   return (
-    <Section id="blog" variant="tilt">
+    <Section id="blog">
       <SectionHeading index="05" title="Stories" kicker="BLOG" />
       <div className="grid gap-8 md:grid-cols-2">
         {stories.map((s) => (

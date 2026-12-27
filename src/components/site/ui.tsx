@@ -48,9 +48,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       </div>
       <div className="aspect-[8/5] overflow-hidden rounded-lg border border-line">
         <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none">
-          <div data-parallax className="h-full w-full">
-            <ProjectMedia project={project} index={index} />
-          </div>
+          <ProjectMedia project={project} index={index} />
         </div>
       </div>
       <h3 className="mt-5 font-serif text-4xl sm:text-5xl">
@@ -82,7 +80,7 @@ export function FeaturedCard({ project, index }: { project: Project; index: numb
       aria-label={`${project.title}: view case study`}
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
-        <div data-parallax className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none">
+        <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none">
           <ProjectMedia project={project} index={index} />
         </div>
         <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1 font-mono text-[12px] text-ink backdrop-blur">
