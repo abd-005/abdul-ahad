@@ -3,6 +3,7 @@ import { about, education, experience, projects, stories } from "@/content/data"
 import { site } from "@/content/site";
 import { FeaturedWork } from "./FeaturedWork";
 import { SkillsOrbit } from "./SkillsOrbit";
+import { TextReveal } from "./TextReveal";
 import { Section, SectionHeading } from "./ui";
 
 export function About() {
@@ -11,8 +12,8 @@ export function About() {
       <SectionHeading index="01" title="About me" />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-5 text-[17px] leading-relaxed">
-          <p className="font-serif text-3xl italic leading-tight sm:text-4xl">{about.intro}</p>
-          {about.journey.map((p) => (<p key={p} className="text-muted">{p}</p>))}
+          <TextReveal className="font-serif text-3xl italic leading-tight sm:text-4xl">{about.intro}</TextReveal>
+          {about.journey.map((p) => (<TextReveal key={p} className="text-muted">{p}</TextReveal>))}
         </div>
         <div className="flex flex-col gap-8">
           <div>
